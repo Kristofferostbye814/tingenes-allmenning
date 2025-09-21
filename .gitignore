@@ -1,8 +1,6 @@
 # Dependencies
-/node_modules
-
-# Build files
-/dist
+node_modules/
+dist/
 
 # Log files
 *.log
@@ -12,13 +10,85 @@ yarn-error.log*
 
 # Environment variables
 .env
-.env.local
 
 # Firebase
-.firebase
-firebase.json
-firestore.rules
-storage.rules
+.firebase/
+firebase-debug.log
 
-# Knowledge base documents
-knowledge-documents/
+# Other
+.DS_Store
+
+# IDE files
+.idea/
+.vscode/
+
+# Service account keys
+serviceAccountKey.json
+firebase-adminsdk.json
+
+<<<<<<< HEAD
+# System files
+.DS_Store
+
+# Firebase emulators
+.firebase/emulators/
+firebase-debug.log
+
+# Node dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Misc
+coverage/
+.nyc_output/
+*.log
+
+# IDE files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Service account keys (Best practice: use environment variables)
+serviceAccountKey.json
+*adminsdk.json
+
+# data connect
+dataconnect.run.yaml
+dataconnect.local.yaml
+=======
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+.pnp.cjs
+
+# testing
+/coverage
+
+# production
+/build
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+>>>>>>> 299c855a793a405e3f1910a30b91e9b21f3d4b68
