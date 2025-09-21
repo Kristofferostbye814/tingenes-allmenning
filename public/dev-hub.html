@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="no" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utvikler-Hub – Tingenes Allmenning</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <style>
+        /* * DESIGN SYSTEM v2.0
+         * Primærfarge: Dyp grønn (#0f3d2e)
+         * Sekundærfarge: Jordoransje (#cb6600)
+         * Aksent / handling: Lys gul (#f4c542)
+         * Bakgrunn / nøytral: Mørk gråblå (#1c1e21)
+         * Tekstfarge primær: Off-white (#f0f0f0)
+         * Støttefarge: Myk blågrønn (#5cbdbb)
+        */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Litt annerledes mørk bakgrunn */
+            color: #f0f0f0; /* Off-white tekst */
+        }
+        .text-accent-yellow { color: #f4c542; }
+        .bg-accent-yellow { background-color: #f4c542; }
+        .hover-bg-accent-yellow-dark:hover { background-color: #e0b43e; }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px; /* pill shape */
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        .cta-button.disabled {
+            background-color: #374151;
+            color: #9CA3AF;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        .cta-button.disabled:hover {
+            transform: translateY(0);
+        }
+        .bg-grid-pattern {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+            background-size: 2rem 2rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Ny, forbedret header -->
+    <header class="relative text-center py-20 px-6 bg-[#1c1e21] overflow-hidden border-b border-gray-800">
+        <div class="absolute inset-0 bg-grid-pattern opacity-20"></div>
+        <div class="relative z-10">
+            <div class="inline-block bg-gray-800 p-4 rounded-full mb-6 border border-gray-700 shadow-lg">
+                 <ion-icon name="map-outline" class="text-4xl text-accent-yellow"></ion-icon>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-3 text-white">Utvikler-Hub</h1>
+            <p class="text-lg text-gray-400 max-w-3xl mx-auto">Vårt strategiske kommandosenter som sikrer at vi bygger økosystemet på en strukturert, kontrollert og skalerbar måte.</p>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-6 py-16">
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Kort for Produktkatalog -->
+            <div class="bg-[#1c1e21] rounded-2xl p-8 flex flex-col border border-gray-800 shadow-md hover:border-accent-yellow transition-all duration-300">
+                <p class="text-sm font-semibold text-gray-400 mb-1">Målgruppe: Offentligheten/alle</p>
+                <h2 class="text-2xl font-bold mb-3">Produktkatalog</h2>
+                <p class="text-gray-400 flex-grow mb-6">En offentlig katalog som viser alle registrerte produkter i Tingenes Allmenning.</p>
+                <a href="kundeportal.html" class="cta-button bg-accent-yellow text-gray-900 hover-bg-accent-yellow-dark">Vis Produktkatalog</a>
+            </div>
+
+            <!-- Kort for Onboarding -->
+            <div class="bg-[#1c1e21] rounded-2xl p-8 flex flex-col border border-gray-800 shadow-md hover:border-accent-yellow transition-all duration-300">
+                <p class="text-sm font-semibold text-gray-400 mb-1">Målgruppe: Relivery-ansatte (drift)</p>
+                <h2 class="text-2xl font-bold mb-3">Onboarding</h2>
+                <p class="text-gray-400 flex-grow mb-6">Verktøy for å registrere nye produkter og hendelser i økosystemet (f.eks. sikkerhetssjekk).</p>
+                <a href="kitchen.html" class="cta-button bg-accent-yellow text-gray-900 hover-bg-accent-yellow-dark">Start Onboarding</a>
+            </div>
+
+            <!-- Kort for Min Side -->
+            <div class="bg-[#1c1e21] rounded-2xl p-8 flex flex-col border border-gray-800 shadow-md hover:border-accent-yellow transition-all duration-300">
+                <p class="text-sm font-semibold text-gray-400 mb-1">Målgruppe: Alle brukere</p>
+                <h2 class="text-2xl font-bold mb-3">Min Side</h2>
+                <p class="text-gray-400 flex-grow mb-6">Personlig oversikt over egne leieforhold, produkter og bidrag til fellesskapet.</p>
+                <a href="min-side.html" class="cta-button bg-accent-yellow text-gray-900 hover-bg-accent-yellow-dark">Gå til Min Side</a>
+            </div>
+
+            <!-- Kort for Styringsmotor -->
+            <div class="bg-[#1c1e21] rounded-2xl p-8 flex flex-col border border-gray-800 shadow-md hover:border-accent-yellow transition-all duration-300">
+                <p class="text-sm font-semibold text-gray-400 mb-1">Målgruppe: Utviklere/Styret</p>
+                <h2 class="text-2xl font-bold mb-3">Styringsmotor</h2>
+                <p class="text-gray-400 flex-grow mb-6">En selvanalyserende motor som genererer arbeidsoppgaver basert på prosjektets visjon og status.</p>
+                <a href="../styringsverktoy.html" class="cta-button bg-accent-yellow text-gray-900 hover-bg-accent-yellow-dark">Åpne Dashbord</a>
+            </div>
+
+            <!-- Kort for Kunnskapsbase -->
+            <div class="bg-[#1c1e21] rounded-2xl p-8 flex flex-col border border-gray-800 shadow-md hover:border-accent-yellow transition-all duration-300">
+                <p class="text-sm font-semibold text-gray-400 mb-1">Målgruppe: Hele teamet</p>
+                <h2 class="text-2xl font-bold mb-3">Kunnskapsbase</h2>
+                <p class="text-gray-400 flex-grow mb-6">Et sentralisert bibliotek for all prosjektdokumentasjon, strategiske pilarer, tekniske spesifikasjoner og designfiler.</p>
+                <a href="knowledge-base.html" class="cta-button bg-accent-yellow text-gray-900 hover-bg-accent-yellow-dark">Åpne Kunnskapsbasen</a>
+            </div>
+
+            <!-- Kort for Partnerportalen -->
+            <div class="bg-[#1c1e21] rounded-2xl p-8 flex flex-col border border-gray-800 shadow-md hover:border-accent-yellow transition-all duration-300">
+                <p class="text-sm font-semibold text-gray-400 mb-1">Målgruppe: Partnere (f.eks. Elkjøp)</p>
+                <h2 class="text-2xl font-bold mb-3">Partnerportalen</h2>
+                <p class="text-gray-400 flex-grow mb-6">Administrasjon av produktflåte, oppfølging av utleie og analyse.</p>
+                <a href="#" class="cta-button disabled">Åpne Partnerportalen</a>
+            </div>
+
+            <!-- Kort for Innsynsportalen -->
+            <div class="bg-[#1c1e21] rounded-2xl p-8 flex flex-col border border-gray-800 shadow-md hover:border-accent-yellow transition-all duration-300">
+                <p class="text-sm font-semibold text-gray-400 mb-1">Målgruppe: Myndighet/Tilsyn</p>
+                <h2 class="text-2xl font-bold mb-3">Innsynsportalen</h2>
+                <p class="text-gray-400 flex-grow mb-6">Tilbyr innsyn i henhold til lovkrav, f.eks. for miljørapportering eller sikkerhetstilsyn.</p>
+                <a href="#" class="cta-button disabled">Se Innsynsdata</a>
+            </div>
+
+            <!-- Kort for Forvaltningen -->
+            <div class="bg-[#1c1e21] rounded-2xl p-8 flex flex-col border border-gray-800 shadow-md hover:border-accent-yellow transition-all duration-300">
+                <p class="text-sm font-semibold text-gray-400 mb-1">Målgruppe: Stiftelsen (styring)</p>
+                <h2 class="text-2xl font-bold mb-3">Forvaltningen</h2>
+                <p class="text-gray-400 flex-grow mb-6">Verktøy for medlemsregister, avstemming og økonomi for stiftelsen som styrer allmenningen.</p>
+                <a href="#" class="cta-button disabled">Administrer Stiftelsen</a>
+            </div>
+
+            <!-- Kort for Allmenningsforum -->
+            <div class="bg-[#1c1e21] rounded-2xl p-8 flex flex-col border border-gray-800 shadow-md hover:border-accent-yellow transition-all duration-300">
+                <p class="text-sm font-semibold text-gray-400 mb-1">Målgruppe: Hele fellesskapet</p>
+                <h2 class="text-2xl font-bold mb-3">Allmenningsforum</h2>
+                <p class="text-gray-400 flex-grow mb-6">Diskusjonsforum for hver produkttype med tips, triks og hjelp fra andre brukere.</p>
+                <a href="#" class="cta-button disabled">Besøk Forumet</a>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

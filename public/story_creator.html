@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opprett Ny User Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styringsverktoy.css">
+</head>
+<body class="bg-gray-900 text-gray-200">
+    <div class="container mx-auto p-8">
+        <header class="mb-8">
+            <a href="styringsverktoy.html" class="text-sm text-yellow-400 hover:underline">&larr; Tilbake til Dashboard</a>
+            <h1 class="text-4xl font-bold text-white mt-2">Opprett Ny User Story</h1>
+            <p class="text-gray-400">Definer en ny arbeidsoppgave for økosystemet.</p>
+        </header>
+
+        <main class="max-w-4xl mx-auto">
+            <form id="story-creator-form" class="card p-8 space-y-6">
+
+                <div class="space-y-2">
+                    <label for="title" class="block text-lg font-medium text-gray-300">Tittel</label>
+                    <input type="text" id="title" name="title" required class="input-field w-full" placeholder="En kort, beskrivende tittel">
+                </div>
+
+                <div class="space-y-2">
+                    <label for="description" class="block text-lg font-medium text-gray-300">Beskrivelse</label>
+                    <textarea id="description" name="description" required rows="4" class="input-field w-full" placeholder="Detaljert beskrivelse av oppgaven, brukerverdi og akseptansekriterier."></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label for="estimated_effort" class="block text-lg font-medium text-gray-300">Estimert innsats (timer)</label>
+                        <input type="number" id="estimated_effort" name="estimated_effort" required class="input-field w-full" placeholder="f.eks. 8">
+                    </div>
+                     <div class="space-y-2">
+                        <label for="taskType" class="block text-lg font-medium text-gray-300">Oppgavetype</label>
+                        <select id="taskType" name="taskType" required class="input-field w-full">
+                            <option value="FEATURE">Ny funksjonalitet</option>
+                            <option value="IMPROVEMENT">Forbedring</option>
+                            <option value="BUGFIX">Feilretting</option>
+                            <option value="REGULATORY">Regulatorisk krav</option>
+                            <option value="RESEARCH">Undersøkelse/Spike</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Start: DPP-spesifikke felt -->
+                <div class="space-y-6 border-t border-indigo-500/30 pt-6">
+                    <h3 class="text-xl font-semibold text-indigo-300">DPP Relevans (Valgfritt)</h3>
+                    <div class="space-y-2">
+                        <label for="dpp_impact_score" class="block text-lg font-medium text-gray-300">DPP Impact Score</label>
+                        <input type="range" id="dpp_impact_score" name="dpp_impact_score" min="0" max="100" value="0" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                        <span id="dpp_impact_score_value" class="text-indigo-400 font-mono">0</span>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="dpp_target_category" class="block text-lg font-medium text-gray-300">DPP Målkategori</label>
+                        <select id="dpp_target_category" name="dpp_target_category" class="input-field w-full">
+                            <option value="">Ingen spesifikk</option>
+                            <option value="batteries">Batteries</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="textiles">Textiles</option>
+                            <option value="pas-generic">PAS (Generic)</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Slutt: DPP-spesifikke felt -->
+
+                <div id="regulatory-fields" class="space-y-2 border-t border-yellow-500/30 pt-4 hidden">
+                     <label for="regulatoryDeadline" class="block text-lg font-medium text-yellow-300">Regulatorisk Tidsfrist</label>
+                     <p class="text-sm text-gray-400 mb-2">Dette feltet er obligatorisk når oppgavetypen er 'Regulatorisk krav'.</p>
+                    <input type="date" id="regulatoryDeadline" name="regulatoryDeadline" class="input-field w-full">
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full font-bold py-3 px-6 rounded-lg bg-blue-600 hover:bg-blue-500 transition-all">
+                        Lagre User Story
+                    </button>
+                </div>
+
+            </form>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="auth.js" type="module"></script>
+    <script src="story_creator.js" type="module"></script>
+</body>
+</html>

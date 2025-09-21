@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Min Side - Tingenes Allmenning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styringsverktoy.css"> 
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans">
+
+    <!-- Navigasjonsbar -->
+    <nav class="bg-gray-800 shadow-lg">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <a href="/kundeportal.html" class="text-2xl font-bold text-white">Tingenes Allmenning</a>
+                <div id="auth-section"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hovedinnhold -->
+    <div id="main-content" class="container mx-auto p-4 sm:p-6 md:p-8 hidden">
+        
+        <!-- Laster-spinner -->
+        <div id="loader" class="flex justify-center items-center h-64">
+            <div class="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-blue-500"></div>
+        </div>
+
+        <!-- Profilseksjon -->
+        <header id="user-profile" class="mb-8 p-6 bg-gray-800 rounded-lg shadow-xl hidden">
+            <h1 class="text-3xl font-bold text-white">Velkommen, <span id="user-display-name"></span>!</h1>
+            <p class="text-gray-400">Her er din oversikt over leieforhold.</p>
+        </header>
+
+        <!-- Innhold lastet -->
+        <main id="rentals-container" class="hidden">
+            <!-- Aktive Leieforhold -->
+            <section id="active-rentals-section" class="mb-10">
+                <h2 class="text-2xl font-semibold text-white mb-4 border-b-2 border-gray-700 pb-2">Aktive Leieforhold</h2>
+                <div id="active-rentals-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Leiekort lastes her -->
+                </div>
+                <p id="no-active-rentals" class="text-gray-500 mt-4 hidden">Du har ingen aktive leieforhold.</p>
+            </section>
+
+            <!-- Tidligere Leieforhold -->
+            <section id="previous-rentals-section">
+                <h2 class="text-2xl font-semibold text-white mb-4 border-b-2 border-gray-700 pb-2">Tidligere Leieforhold</h2>
+                <div id="previous-rentals-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Leiekort lastes her -->
+                </div>
+                 <p id="no-previous-rentals" class="text-gray-500 mt-4 hidden">Du har ingen tidligere leieforhold.</p>
+            </section>
+        </main>
+
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="/firebase-init.js" type="module"></script>
+    <script src="min-side.js" type="module"></script>
+
+</body>
+</html>

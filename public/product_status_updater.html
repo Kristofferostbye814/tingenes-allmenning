@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oppdater Produktstatus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <h1>Oppdater Produktstatus</h1>
+            <p>Endre statusen til et produkt i databasen.</p>
+        </header>
+
+        <main>
+            <form id="update-form">
+                <div class="form-group">
+                    <label for="product-id">Produkt-ID:</label>
+                    <input type="text" id="product-id" name="product-id" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-status">Ny Status:</label>
+                    <select id="new-status" name="new-status">
+                        <option value="AVAILABLE">Tilgjengelig</option>
+                        <option value="IN_USE">I bruk</option>
+                        <option value="MAINTENANCE">Vedlikehold</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Oppdater Status</button>
+            </form>
+            <div id="result"></div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2024 Skifter. Alle rettigheter forbeholdt.</p>
+            <p><a href="/">Tilbake til forsiden</a></p>
+        </footer>
+    </div>
+
+    <script src="product_status_updater.js" type="module"></script>
+</body>
+</html>

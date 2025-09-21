@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategisk Kommandosenter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styringsverktoy.css">
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <header class="p-4 bg-gray-800 text-white flex justify-between items-center">
+        <div>
+            <span>Innlogget som: </span>
+            <span id="user-email" class="font-bold"></span>
+            <span>(Rolle: <span id="user-role"></span>)</span>
+        </div>
+        <div>
+            <a href="admin.html" id="admin-link" class="font-bold text-yellow-400 hover:underline mr-4" style="display: none;">Brukeradmin</a>
+            <a href="marketplace.html" id="marketplace-link" class="font-bold text-yellow-400 hover:underline mr-4">Markedsplass</a>
+            <button id="logout-button" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded">Logg Ut</button>
+        </div>
+    </header>
+
+    <div class="container mx-auto p-4">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-white">Strategisk Kommandosenter</h1>
+            <p class="text-gray-400">En sanntidsvisning av Tingenes Allmenning</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <!-- Venstre og Midtre Kolonne -->
+            <div class="md:col-span-2 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <!-- KPI Oversikt -->
+                <section id="kpi-oversikt" class="card p-6 lg:col-span-2">
+                    <h2 class="text-2xl font-semibold text-white mb-4">KPI Oversikt</h2>
+                    <div id="kpi-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- KPI-kort lastes her av JS -->
+                    </div>
+                </section>
+
+                <!-- Strategiske Mål -->
+                <section id="strategiske-maal" class="card p-6 lg:col-span-1">
+                    <h2 class="text-2xl font-semibold text-white mb-4">Strategiske Mål</h2>
+                    <div id="goals-container" class="space-y-4">
+                        <!-- Mål lastes her av JS -->
+                    </div>
+                </section>
+                
+                <!-- NYTT DPP Compliance Dashboard -->
+                <div class="bg-gray-800 rounded-2xl shadow-lg ring-1 ring-gray-700 p-6 flex flex-col">
+                    <h3 class="text-lg font-semibold text-amber-400 mb-4">DPP Compliance Dashboard</h3>
+                    
+                    <div class="flex-grow flex items-center justify-center my-4">
+                        <!-- Vises mens data lastes -->
+                        <div id="dpp-loader" class="text-center">Laster data...</div>
+
+                        <!-- Vises når data er lastet -->
+                        <div id="dpp-content" class="hidden w-full text-center">
+                            <div class="relative w-40 h-40 mx-auto">
+                                <svg class="w-full h-full" viewBox="0 0 36 36">
+                                    <path class="text-gray-700" stroke-width="3" fill="none"
+                                        d="M18 2.0845
+                                           a 15.9155 15.9155 0 0 1 0 31.831
+                                           a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path id="dpp-progress-ring" class="text-amber-400" stroke-width="3" fill="none"
+                                        stroke-dasharray="100, 100"
+                                        d="M18 2.0845
+                                           a 15.9155 15.9155 0 0 1 0 31.831
+                                           a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span id="dpp-compliance-percentage" class="text-3xl font-bold text-white">0%</span>
+                                    <span class="text-xs text-gray-400">compliant</span>
+                                </div>
+                            </div>
+                             <p id="dpp-summary-text" class="text-sm text-gray-400 mt-4">0 av 0 produkter er klare.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-semibold text-white border-t border-gray-700 pt-4">Krever Handling</h4>
+                        <ul id="dpp-action-list" class="mt-2 space-y-2 text-sm text-gray-400">
+                            <!-- Listen fylles dynamisk av JavaScript -->
+                            <li>Laster liste...</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Label Production Center -->
+                <section id="label-production-center" class="card p-6 lg:col-span-2">
+                    <h2 class="text-2xl font-semibold text-white mb-4">Label Production Center</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <p class="text-lg">Produkter som trenger merking:</p>
+                            <span id="needs-label-count" class="text-2xl font-bold text-yellow-400">Laster...</span>
+                        </div>
+                        <button id="start-print-job-button" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-4 rounded-lg transition-all text-lg">Start Ny Utskriftsjobb</button>
+                        <div id="pending-jobs-container" class="hidden">
+                            <h3 class="text-xl font-semibold text-white mt-4">Ventende Jobber</h3>
+                            <div id="job-status-container" class="mt-2 p-4 bg-gray-800 rounded-lg">
+                                <!-- Jobbstatus vises her -->
+                            </div>
+                            <button id="confirm-completion-button" class="w-full mt-4 bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded-lg">Bekreft fullført</button>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+
+            <!-- Høyre Kolonne: Systemstatus og Handlinger -->
+            <aside class="space-y-6">
+
+                <!-- Produktpass Register -->
+                <section id="dpp-register-section" class="card p-6">
+                    <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v11.494m-9-5.747h18"/></svg>
+                        Produktpass Register
+                    </h2>
+                    <p class="text-gray-300 mb-4 text-sm">
+                        Se, registrer og administrer digitale produktpass i Tingenes Allmenning.
+                    </p>
+                    <div class="flex flex-col space-y-3">
+                         <a href="dpp_viewer.html" class="w-full text-center font-bold py-2 px-4 rounded-lg bg-blue-600 hover:bg-blue-500 transition-all">
+                            Bla gjennom Register
+                        </a>
+                        <a href="dpp_creator.html" class="w-full text-center font-bold py-2 px-4 rounded-lg bg-gray-600 hover:bg-gray-500 transition-all protected-action">
+                            + Registrer Nytt Produktpass
+                        </a>
+                    </div>
+                </section>
+                
+                <!-- CRM & Salg -->
+                <section id="crm-section" class="card p-6">
+                    <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                        CRM & Salg
+                    </h2>
+                    <p class="text-gray-300 mb-4 text-sm">
+                        Administrer kunder og opprett profesjonelle produkttilbud for å formalisere salgsprosessen.
+                    </p>
+                    <div class="flex flex-col space-y-3">
+                         <a href="crm.html" class="w-full text-center font-bold py-2 px-4 rounded-lg bg-green-600 hover:bg-green-500 transition-all">
+                            Gå til Kunder & Tilbud
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Systemstatus -->
+                <section id="system-status" class="card p-6">
+                    <h2 class="text-2xl font-semibold text-white mb-4">Systemstatus</h2>
+                    <div id="status-container" class="space-y-3">
+                        <!-- Status lastes her av JS -->
+                    </div>
+                </section>
+                 <!-- Strategisk Beslutningslogg -->
+                <section class="card p-6">
+                    <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
+                        Strategisk Beslutningslogg
+                    </h2>
+                    <div id="decision-log-container" class="space-y-2">
+                        <!-- Loggføringer lastes her dynamisk -->
+                    </div>
+                </section>
+
+
+                <!-- Aktiv GRC -->
+                <section id="aktiv-grc" class="card p-6">
+                     <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 20.944a2 2 0 002 1.056h14a2 2 0 002-1.056 12.02 12.02 0 00-1.382-4.944z" /></svg>
+                        Aktiv GRC (Compliance & Risiko)
+                    </h2>
+                    <div id="grc-container" class="space-y-3">
+                        <!-- Manuelle GRC sjekkpunkter lastes her -->
+                    </div>
+                     <div id="dpp-grc-automated-checks" class="mt-4 pt-4 border-t border-gray-700">
+                        <h3 class="text-lg font-semibold text-indigo-300 mb-2">Automatiserte DPP Sjekker</h3>
+                        <div id="dpp-grc-container" class="space-y-3">
+                           <p class="text-sm text-gray-500">Laster sjekkstatus...</p>
+                        </div>
+                    </div>
+                </section>
+
+                 <!-- Utvikler-Hub -->
+                <section id="developer-hub" class="card p-6">
+                    <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M4 19V5a2 2 0 012-2h12a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2z" /></svg>
+                        Utvikler-Hub
+                    </h2>
+                    <p class="text-gray-300 mb-4 text-sm">
+                        Få tilgang til prosjektets tekniske kjerne: SSOT, oppgavemotor og dokumentasjon.
+                    </p>
+                    <div class="flex flex-col space-y-3">
+                         <a href="knowledge-base.html" class="w-full text-center font-bold py-2 px-4 rounded-lg bg-yellow-500 text-gray-900 hover:bg-yellow-400 transition-all">
+                            Gå til Kunnskapsbasen (SSOT)
+                        </a>
+                         <a href="task-engine.html" class="w-full text-center font-bold py-2 px-4 rounded-lg bg-gray-600 hover:bg-gray-500 transition-all">
+                            Gå til Styringsmotoren
+                        </a>
+                        <a href="story_creator.html" class="w-full text-center font-bold py-2 px-4 rounded-lg bg-gray-600 hover:bg-gray-500 transition-all protected-action">
+                            + Opprett ny User Story
+                        </a>
+                    </div>
+                </section>
+
+            </aside>
+
+        </main>
+    </div>
+
+    <script src="auth.js" type="module"></script>
+    <script src="styringsverktoy.js" type="module"></script>
+</body>
+</html>

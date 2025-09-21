@@ -1,0 +1,35 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.card {
+    background-color: #1f2937; /* bg-gray-800 */
+    border-radius: 1rem; /* rounded-2xl */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+    border: 1px solid #374151; /* ring-1 ring-gray-700 */
+}
+
+/* Styling for the customer list items */
+.customer-item {
+    display: block;
+    padding: 1rem;
+    background-color: #374151; /* bg-gray-700 */
+    border-radius: 0.5rem; /* rounded-lg */
+    transition: background-color 0.2s;
+    text-decoration: none;
+    color: #d1d5db; /* text-gray-300 */
+}
+
+.customer-item:hover {
+    background-color: #4b5563; /* bg-gray-600 */
+}
+
+.customer-item .name {
+    font-weight: 600; /* font-semibold */
+    color: #ffffff; /* text-white */
+}
+
+.customer-item .phone {
+    font-size: 0.875rem; /* text-sm */
+    color: #9ca3af; /* text-gray-400 */
+}

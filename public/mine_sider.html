@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mine Sider - Den Tillitsvekkende Portal</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="container">
+
+        <header class="main-header">
+            <h1>Mine Sider</h1>
+            <p id="user-greeting">Velkommen!</p>
+        </header>
+
+        <!-- Auth Gate: Vises kun for uautentiserte brukere -->
+        <div id="auth-gate" style="display: none;">
+            <div class="card">
+                <h2>Logg inn for å se ditt innhold</h2>
+                <p>Denne siden krever at du er logget inn for å vise dine personlige leieforhold og betalinger.</p>
+            </div>
+        </div>
+
+        <!-- User Content: Vises for autentiserte brukere -->
+        <main id="user-content" style="display: none;">
+            <section id="rentals-section">
+                <h2>Dine Leieforhold</h2>
+                <div id="rentals-list" class="data-list"></div>
+            </section>
+            
+            <section id="payments-section">
+                <h2>Min Betalingshistorikk</h2>
+                <div id="payments-list" class="data-list"></div>
+            </section>
+        </main>
+
+        <!-- Statusmeldinger for operasjoner -->
+        <div id="return-status"></div>
+
+    </div>
+
+    <!-- Firebase SDKs - Bruker reserverte URL-er for automatisk konfigurasjon -->
+    <script src="/__/firebase/9.22.0/firebase-app-compat.js"></script>
+    <script src="/__/firebase/9.22.0/firebase-auth-compat.js"></script>
+    <script src="/__/firebase/9.22.0/firebase-functions-compat.js"></script>
+    <script src="/__/firebase/init.js"></script> <!-- Initialiserer Firebase automatisk -->
+
+    <script src="mine_sider.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digitalt Produktpass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styringsverktoy.css"> 
+</head>
+<body class="p-4 sm:p-6 md:p-8">
+
+    <div id="dpp-container" class="max-w-2xl mx-auto hidden">
+        <header class="mb-6 text-center">
+            <h1 id="product-title" class="text-4xl font-bold text-white mb-2">Laster produkt...</h1>
+            <p class="text-lg text-gray-400">Digitalt Produktpass (DPP)</p>
+        </header>
+
+        <main>
+            <div class="card p-6">
+                
+                <div id="product-image-placeholder" class="bg-gray-700 h-64 rounded-md flex items-center justify-center text-gray-400 mb-6">
+                    Bilde kommer snart
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-white">Spesifikasjoner og Tilstand</h3>
+                    <div id="product-details" class="mt-4 space-y-2 text-gray-300">
+                        <p><strong>Status:</strong> <span id="product-status">...</span></p>
+                        <p><strong>Sikkerhetssjekk:</strong> <span id="product-safety-check">...</span></p>
+                        <p><strong>Funksjonstest:</strong> <span id="product-functional-test">...</span></p>
+                        <p class="text-xs text-gray-500 pt-2"><strong>Produkt ID:</strong> <span id="product-id">...</span></p>
+
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <button id="rent-button" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-4 px-4 rounded-md transition-colors duration-200 text-lg">
+                        Lei for 99,- per dag med Vipps
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div id="loading-state" class="text-center text-gray-400">
+        <p>Laster produktpass...</p>
+    </div>
+
+    <div id="error-state" class="text-center text-red-400 card p-8 max-w-2xl mx-auto hidden">
+        <h2 class="text-2xl font-bold text-white mb-2">Produkt ikke funnet</h2>
+        <p>Vi kunne ikke finne produktpasset du leter etter. Vennligst sjekk at QR-koden er riktig, eller prøv igjen senere.</p>
+    </div>
+
+
+    <script type="module" src="dpp.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunnskapsbase - Strategisk Kommandosenter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link type="text/css" rel="stylesheet" href="https://www.gstatic.com/firebasejs/ui/4.8.1/firebase-ui-auth.css" />
+    <link rel="stylesheet" href="styringsverktoy.css">
+</head>
+<body class="bg-gray-900 text-gray-200 p-4 sm:p-6 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <header class="mb-8 flex justify-between items-center">
+            <div>
+                <h1 class="text-4xl font-bold text-white mb-1">Kunnskapsbase</h1>
+                <p class="text-lg text-gray-400">Sentralisert oversikt over systemets strategiske og tekniske dokumentasjon.</p>
+                <a href="styringsverktoy.html" class="text-sm highlight-yellow hover:underline mt-2 inline-block">&larr; Tilbake til Kommandosenter</a>
+            </div>
+            <div>
+                <button id="signOutBtn" class="hidden bg-red-600 text-white font-bold py-2 px-4 rounded hover:bg-red-500">Logg ut</button>
+            </div>
+        </header>
+
+        <main id="knowledge-base-container" class="space-y-8">
+            <div id="firebaseui-auth-container"></div>
+            
+            <div id="admin-content" class="hidden">
+                <div class="card bg-gray-800 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-white mb-4">Sync Engine: Last opp dokument</h3>
+                    <p class="text-gray-400 mb-4">Velg et dokument (.pdf, .md, .txt) for å automatisk indeksere det inn i Kunnskapsbasen. Systemet vil ekstrahere innholdet og gjøre det søkbart.</p>
+                    <form id="uploadForm" class="space-y-4">
+                        <div>
+                            <label for="fileUpload" class="block text-sm font-medium text-gray-300">Velg fil:</label>
+                            <input type="file" id="fileUpload" accept=".pdf,.md,.txt" required class="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-yellow-500 file:text-gray-900 hover:file:bg-yellow-400">
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 text-white font-bold py-2 px-4 rounded hover:bg-green-500 disabled:bg-gray-500" disabled>
+                            <span id="upload-button-text">Last opp og Indekser</span>
+                            <span id="upload-spinner" class="hidden">Prosesserer...</span>
+                        </button>
+                        <div id="uploadProgressContainer" class="w-full bg-gray-700 rounded-full h-2.5" style="display: none;">
+                            <div id="uploadProgressBar" class="bg-yellow-500 h-2.5 rounded-full" style="width: 0%"></div>
+                        </div>
+                        <p id="uploadStatus" class="text-sm text-gray-400 mt-2"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div id="documents-list" class="space-y-4">
+                <!-- Dokumentlisten blir populert her av JavaScript -->
+            </div>
+        </main>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/ui/4.8.1/firebase-ui-auth.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="knowledge-base.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+
+{
+  "product_name": "Portable Power Bank",
+  "product_category": "electronics",
+  "is_complete": false,
+  "identification": {
+    "unique_identifier": "PPB-2023-002",
+    "manufacturer": "PowerUp Devices",
+    "model_number": "PUD-ChargeFast-10k",
+    "date_of_manufacture": "2023-08-15"
+  },
+  "materials": {
+    "main_components": [
+      "Lithium-ion Battery",
+      "Plastic Casing",
+      "Copper Wiring"
+    ],
+    "recyclability_rate": 60
+  },
+  "sustainability": {
+    "energy_efficiency_rating": "A+",
+    "carbon_footprint_kg_co2e": 5
+  },
+  "circularity": {
+    "repairability_score": 4.2,
+    "expected_lifespan_years": 5,
+    "spare_parts_availability": true,
+    "disassembly_guide_url": "https://example.com/disassembly/ppb-2023-002"
+  },
+  "compliance": {
+    "dpp_regulation_version": "1.0",
+    "declarations": [
+      {
+        "declaration_name": "CE",
+        "is_compliant": true
+      },
+      {
+        "declaration_name": "RoHS",
+        "is_compliant": true
+      }
+    ]
+  },
+  "status": "AVAILABLE"
+}

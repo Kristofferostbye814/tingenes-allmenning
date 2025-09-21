@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moduldetaljer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 id="module-title">Laster...</h1>
+        <p id="module-description"></p>
+        
+        <h2>Gjenstående oppgaver</h2>
+        <div id="tasks-gjenstar" class="tasks-container"></div>
+        
+        <h2>Utføre oppgaver</h2>
+        <div id="tasks-utfort" class="tasks-container"></div>
+
+        <a href="index.html" class="back-link">Tilbake til oversikten</a>
+    </div>
+
+    <script>
+        window.projectData = [
+  {
+    "id": "kitchen",
+    "navn": "Modul A: “Kjøkkenet” (interne verktøy)",
+    "brukerhistorie": "Som Simen, en intern tekniker, trenger jeg et skjema for å registrere nye produkter med felter for Produsent, Modell, Serienummer, Produksjonsår, Kvalitetsgrad og en Teknikerkommentar, slik at jeg raskt kan klargjøre dem for utleie.",
+    "tasks": [
+      {
+        "id": "KIT-1",
+        "tittel": "Realisere registreringsskjema for produkt",
+        "status": "gjenstår",
+        "akseptansekriterier": [
+          "GITT at jeg er på registreringssiden, NÅR siden laster, SÅ skal jeg se et skjema med alle definerte input-felter.",
+          "GITT at jeg fyller ut alle feltene og trykker 'Lagre', NÅR lagringen er vellykket, SÅ skal et nytt dokument bli opprettet i 'products'-samlingen i Firestore.",
+          "GITT at jeg prøver å lagre, NÅR et obligatorisk felt (f.eks. Serienummer) er tomt, SÅ skal en tydelig feilmelding vises.",
+          "GITT at jeg skriver inn 'abc' i 'Produksjonsår'-feltet, NÅR jeg går ut av feltet, SÅ skal feltet vise en valideringsfeil."
+        ]
+      },
+      {
+        "id": "KIT-2",
+        "tittel": "Implementere bildeopplasting",
+        "status": "gjenstår",
+        "akseptansekriterier": [
+          "GITT at jeg er på registreringssiden, NÅR jeg velger en bildefil, SÅ skal filnavnet vises.",
+          "GITT at jeg trykker 'Lagre', NÅR lagringen er vellykket, SÅ skal bildet lastes opp til Firebase Storage.",
+          "GITT at bildet er lastet opp, NÅR prosessen er ferdig, SÅ skal URL-en til bildet lagres i det tilhørende produkt-dokumentet i Firestore."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "customer_portal",
+    "navn": "Modul B: Kundeportal",
+    "brukerhistorie": "Som Elise, en kunde, vil jeg kunne leie et produkt enkelt via QR og Vipps, og senere returnere det med bildebevis slik at leieforholdet avsluttes.",
+    "tasks": [
+      {
+        "id": "CUST-1",
+        "tittel": "Implementere leieprosess via QR og Vipps",
+        "status": "gjenstår",
+        "akseptansekriterier": [
+          "GITT at jeg skanner en QR-kode, NÅR siden laster, SÅ skal en offentlig DPP-side vises med produktdata.",
+          "GITT at produktet er tilgjengelig, NÅR jeg trykker 'Lei med Vipps', SÅ skal en kontraktsoppsummering vises.",
+          "GITT at jeg godkjenner kontrakten i Vipps, NÅR betalingen er bekreftet, SÅ skal et 'rental'-dokument opprettes i Firestore.",
+          "GITT at leieforholdet er opprettet, NÅR prosessen er ferdig, SÅ skal produktets status oppdateres til 'utleid'."
+        ]
+      },
+      {
+        "id": "CUST-2",
+        "tittel": "Implementere returprosess med bildebevis",
+        "status": "gjenstår",
+        "akseptansekriterier": [
+          "GITT at jeg er på DPP-siden for et leid produkt, NÅR jeg trykker 'Returner', SÅ skal jeg kunne laste opp et bilde.",
+          "GITT at jeg har lastet opp bildebevis, NÅR jeg bekrefter, SÅ skal leieforholdet avsluttes i Firestore (rental.active = false).",
+          "GITT at leieforholdet er avsluttet, NÅR prosessen er ferdig, SÅ skal Vipps-trekket stoppes og kunden motta en kvittering."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "payment_logic",
+    "navn": "Modul F: Betalingslogikk & Mislighold",
+    "brukerhistorie": "Som kunde vil jeg se klart i kontrakten hva sluttfakturaen blir ved mislighold, slik at jeg kan ta en informert beslutning før jeg aktiverer avtalen.",
+    "tasks": [
+      {
+        "id": "PAY-1",
+        "tittel": "Håndtere mislighold og sluttfakturering",
+        "status": "gjenstår",
+        "akseptansekriterier": [
+          "GITT at en kunde inngår en avtale, NÅR kontrakten vises, SÅ skal sluttfakturabeløpet være tydelig spesifisert.",
+          "GITT at en betaling feiler tre måneder på rad, NÅR systemet detekterer dette, SÅ skal sluttfaktura automatisk utstedes.",
+          "GITT at sluttfaktura er utstedt, NÅR den ikke betales, SÅ skal saken overføres til inkasso.",
+          "GITT at inkassosak er opprettet, NÅR prosessen er ferdig, SÅ skal produktet fjernes fra porteføljen og DPP-siden oppdateres."
+        ]
+      }
+    ]
+  }
+];
+    </script>
+    <script src="detaljer.js"></script>
+</body>
+</html>

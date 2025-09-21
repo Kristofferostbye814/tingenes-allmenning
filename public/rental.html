@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bekreft Leieavtale</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dpp.css">
+</head>
+<body>
+    <main class="container">
+        <header class="hero-section">
+            <h1>Bekreft Leieavtale</h1>
+            <p class="subtitle">Vennligst se over og bekreft detaljene nedenfor.</p>
+        </header>
+
+        <div id="rental-summary">
+            <div id="product-details-summary">Laster produktinformasjon...</div>
+            <div class="rental-terms">
+                <h2>Viktige Vilkår</h2>
+                <p>Ved å fortsette, godtar du en månedlig leie på <strong id="rental-price">[pris]</strong>. En sluttfaktura på <strong id="termination-fee">[sluttfakturabeløp]</strong> kan påløpe i henhold til vilkårene. Vennligst les de fullstendige <a href="/vilkar.html" target="_blank">leievilkårene</a>.</p>
+                <div class="form-group">
+                    <input type="checkbox" id="terms-acceptance" name="terms-acceptance">
+                    <label for="terms-acceptance">Jeg har lest og godtar leievilkårene.</label>
+                </div>
+            </div>
+            <button id="confirm-rental-button" class="cta-button" disabled>Bekreft og Betal med Vipps</button>
+            <p id="login-prompt" style="display:none; color: #d9534f; margin-top: 15px;">Du må være <a href="/login.html">logget inn</a> for å kunne leie.</p>
+        </div>
+
+        <div id="confirmation-message" style="display:none;"></div>
+
+        <div id="post-rental-actions" style="display: none; margin-top: 30px; padding: 20px; background: #f4f4f4; border-radius: 8px;">
+            <h2>Administrer din leie</h2>
+            <p>Leieavtalen er nå aktiv. Når du er klar til å avslutte, kan du starte returprosessen her.</p>
+            <a href="#" id="start-return-link" class="cta-button secondary">Start Returprosess</a>
+        </div>
+
+    </main>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-functions-compat.js"></script>
+
+    <script>
+      // Din Firebase-konfigurasjon
+      const firebaseConfig = {
+        apiKey: "AIzaSyBwcQPyK2eeEktyM22z2wNdfFjpIpSzpf8",
+        authDomain: "skifter-dpp-pilot.firebaseapp.com",
+        projectId: "skifter-dpp-pilot",
+        storageBucket: "skifter-dpp-pilot.firebasestorage.app",
+        messagingSenderId: "981751931588",
+        appId: "1:981751931588:web:f2868f83f9f3bfe6155f91"
+      };
+
+      // Initialiser Firebase
+      const app = firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+      const auth = firebase.auth();
+      const functions = firebase.functions();
+    </script>
+
+    <script src="rental.js"></script>
+</body>
+</html>

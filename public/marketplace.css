@@ -1,0 +1,110 @@
+/* Marketplace Grid Layout */
+.marketplace-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+/* Individual Listing Card */
+.listing-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.listing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Card Image */
+.card-image-container {
+    width: 100%;
+    height: 200px;
+    background-color: #f0f0f0; /* Placeholder color */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.card-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.listing-card:hover .card-image-container img {
+    transform: scale(1.05);
+}
+
+/* Card Content */
+.card-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    color: #1a2b4d;
+}
+
+.card-manufacturer {
+    font-size: 0.9rem;
+    color: #5a6b8c;
+    margin: 0 0 1rem 0;
+}
+
+.card-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.card-condition {
+    font-size: 0.9rem;
+    color: #4CAF50; /* Green for good condition */
+    background-color: #E8F5E9;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    align-self: flex-start;
+    margin-top: auto; /* Pushes to the bottom */
+    margin-bottom: 1rem;
+}
+
+/* Call to Action Button */
+.card-button {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #1a2b4d;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.card-button:hover {
+    background-color: #3e5e99;
+}
+
+/* Loading State */
+.loading-state {
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.2rem;
+    color: #5a6b8c;
+}

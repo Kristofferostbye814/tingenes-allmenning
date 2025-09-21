@@ -1,0 +1,1 @@
+Som Simen, en intern tekniker, trenger jeg et skjema for å registrere nye produkter med felter for Produsent, Modell, Serienummer, Produksjonsår, Kvalitetsgrad og en Teknikerkommentar, slik at jeg raskt kan klargjøre dem for utleie.

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markedsplass - Tingenes Allmenning</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="marketplace.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Markedsplass</h1>
+            <p>Utforsk unike produkter med verifiserbar digital historikk.</p>
+        </header>
+
+        <main id="marketplace-grid" class="marketplace-grid">
+            <!-- Annonsekort blir satt inn her av marketplace.js -->
+        </main>
+
+        <div id="loading-state" class="loading-state">
+            <p>Laster annonser...</p>
+        </div>
+
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script>
+      const firebaseConfig = {
+        "projectId": "skifter-dpp-pilot",
+        "appId": "1:981751931588:web:f2868f83f9f3bfe6155f91",
+        "storageBucket": "skifter-dpp-pilot.firebasestorage.app",
+        "apiKey": "AIzaSyBwcQPyK2eeEktyM22z2wNdfFjpIpSzpf8",
+        "authDomain": "skifter-dpp-pilot.firebaseapp.com",
+        "messagingSenderId": "981751931588"
+      };
+      if (firebase.apps.length === 0) {
+        firebase.initializeApp(firebaseConfig);
+      }
+    </script>
+    <script src="marketplace.js"></script>
+</body>
+</html>

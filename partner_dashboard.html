@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relivery Partner Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="partner_dashboard.css">
+</head>
+<body>
+    <header>
+        <h1>Relivery Partner Dashboard</h1>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+    <main>
+        <section id="stats">
+            <h2>Key Metrics</h2>
+            <div class="stat-card">
+                <h3>Products Sent</h3>
+                <p id="products-sent">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>CO2 Saved (kg)</h3>
+                <p id="co2-saved">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Partner Revenue (NOK)</h3>
+                <p id="revenue-generated">0</p>
+            </div>
+        </section>
+        <section id="product-list">
+            <h2>Product Portfolio</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Product Type</th>
+                        <th>Status</th>
+                        <th>Start Date</th>
+                        <th>Revenue per Product (NOK)</th>
+                        <th>CO2 Saved per Product (kg)</th>
+                    </tr>
+                </thead>
+                <tbody id="product-table-body">
+                    <!-- Product rows will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <script src="/__/firebase/10.12.2/firebase-app-compat.js"></script>
+    <script src="/__/firebase/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="/__/firebase/init.js"></script>
+    <script src="partner_dashboard.js"></script>
+</body>
+</html>

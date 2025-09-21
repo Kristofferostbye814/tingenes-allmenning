@@ -1,0 +1,152 @@
+/* knowledge-base.css - Re-styled to match the project's dark theme */
+
+:root {
+    --primary-bg: #1A1D21;
+    --secondary-bg: #2B2F36;
+    --text-primary: #EAEAEA;
+    --text-secondary: #9FA6B2;
+    --border-color: #40454E;
+    --accent-color: #3498db;
+    --focus-color: #FFC107;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 2rem;
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-weight: 700;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 1.1em;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.search-container {
+    margin-bottom: 30px;
+}
+
+#search-input {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--secondary-bg);
+    color: var(--text-primary);
+    box-sizing: border-box;
+}
+
+#search-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+.upload-container {
+    background-color: var(--secondary-bg);
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+}
+
+.upload-container h2 {
+    margin-top: 0;
+}
+
+#upload-form {
+    display: flex;
+    align-items: center;
+}
+
+#upload-form input[type="file"] {
+    flex-grow: 1;
+}
+
+#upload-form button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+#upload-status {
+    margin-top: 10px;
+    color: var(--text-secondary);
+}
+
+.category {
+    background-color: var(--secondary-bg);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+.category h2 {
+    font-weight: 700;
+    font-size: 1.8em;
+    margin-top: 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.document-list,
+#search-results ul {
+    list-style: none;
+    padding: 0;
+}
+
+.document-list li,
+#search-results li {
+    margin-bottom: 20px;
+}
+
+.document-list a,
+#search-results a {
+    font-weight: 700;
+    font-size: 1.2em;
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.document-list a:hover,
+#search-results a:hover {
+    text-decoration: underline;
+    color: var(--focus-color);
+}
+
+.document-list p,
+#search-results p {
+    margin: 5px 0 0 0;
+    font-size: 0.95em;
+    color: var(--text-secondary);
+}
+
+#search-results h2 {
+    font-weight: 700;
+    font-size: 1.8em;
+    color: var(--text-primary);
+}

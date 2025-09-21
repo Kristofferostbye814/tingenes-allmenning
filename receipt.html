@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kvittering for Avsluttet Leie</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dpp.css">
+</head>
+<body>
+    <main class="container">
+        <header class="hero-section">
+            <h1>Leieforhold Avsluttet</h1>
+            <p class="subtitle">Takk for at du leide hos oss! Her er en oppsummering av din leieavtale.</p>
+        </header>
+
+        <div id="receipt-container">
+            <div id="loading-state">Laster kvittering...</div>
+            <div id="error-state" style="display:none;"></div>
+            <div id="receipt-content" style="display:none;">
+                <!-- Content will be populated by receipt.js -->
+            </div>
+        </div>
+
+        <a href="index.html" class="back-link" style="margin-top: 2rem; display: block;">&larr; Tilbake til forsiden</a>
+
+    </main>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore.js"></script>
+
+    <script src="firebase-config.js"></script>
+    <script src="receipt.js"></script>
+</body>
+</html>

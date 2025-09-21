@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digitalt Produktpass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styringsverktoy.css"> 
+</head>
+<body class="bg-gray-900 text-gray-200">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8">
+        <header class="mb-8">
+             <div class="flex justify-between items-center mt-2">
+                <div>
+                    <h1 class="text-4xl font-bold text-white">Digitalt Produktpass</h1>
+                    <p class="text-lg text-gray-400">Produkt-ID: <span id="product-id" class="font-mono text-yellow-300">Laster...</span></p>
+                </div>
+                <a href="/" class="text-sm highlight-yellow hover:underline mt-2 inline-block">&larr; Tilbake til Hovedsiden</a>
+            </div>
+        </header>
+
+        <main id="dpp-main-content" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- Generell Informasjon -->
+            <section class="lg:col-span-3 card p-6">
+                <h2 class="text-2xl font-semibold text-white mb-4 border-b border-gray-700 pb-2">Identifikasjon</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <h3 class="text-gray-400">Produktnavn</h3>
+                        <p id="product-name" class="text-lg font-semibold">...</p>
+                    </div>
+                    <div>
+                        <h3 class="text-gray-400">Produktkategori</h3>
+                        <p id="product-category" class="text-lg font-semibold">...</p>
+                    </div>
+                    <div>
+                        <h3 class="text-gray-400">Produsent</h3>
+                        <p id="manufacturer" class="text-lg font-semibold">...</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sirkularitet & Tilstand -->
+            <section class="lg:col-span-2 card p-6">
+                <h2 class="text-2xl font-semibold text-white mb-4">Sirkularitet og Tilstand</h2>
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="text-gray-400">Reparerbarhetsscore</h3>
+                        <p id="repair-score" class="text-2xl font-bold">...</p>
+                    </div>
+                    <div>
+                        <h3 class="text-gray-400">Karbonavtrykk</h3>
+                        <p id="carbon-footprint" class="text-2xl font-bold">...</p>
+                    </div>
+                    
+                    <!-- Her populeres tilstandsavvik -->
+                    <div id="condition-report-section" class="hidden pt-4 border-t border-gray-700">
+                        <h3 class="text-lg font-bold text-yellow-300 mb-3">Tilstandsrapport: Godkjenn kjente avvik</h3>
+                        <div id="deviations-container" class="space-y-3"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pris og Handling -->
+            <aside class="lg:col-span-1 card p-6 bg-gray-800">
+                <div class="sticky top-8">
+                    <h2 class="text-2xl font-semibold text-white mb-4">Leiemodell</h2>
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <p class="text-gray-400">Leie per måned</p>
+                            <p class="text-4xl font-bold text-white"><span id="price-monthly-rent">-</span> kr</p>
+                        </div>
+                         <div>
+                            <p class="text-gray-400">Frikjøpspris (etter 12 mnd)</p>
+                            <p class="text-2xl font-bold text-white"><span id="price-buyout">-</span> kr</p>
+                        </div>
+                    </div>
+
+                    <!-- JURIDISK SKJOLD SEKSJON -->
+                    <div class="mt-6 pt-6 border-t border-gray-700 space-y-5">
+                        <h3 class="text-lg font-bold text-yellow-300">Bekreftelse før leie</h3>
+                        
+                        <!-- Ansvarsboks -->
+                        <label class="flex items-start p-3 rounded-lg bg-gray-900/50 hover:bg-gray-700/50 cursor-pointer transition-colors">
+                            <input type="checkbox" id="responsibility-checkbox" class="acceptance-checkbox h-5 w-5 rounded bg-gray-700 border-gray-600 text-yellow-500 focus:ring-yellow-600 shrink-0 mt-1">
+                            <span class="ml-3 text-sm text-gray-300">Jeg bekrefter at jeg forstår mitt ansvar for logistikk og skader, og at jeg har en gyldig innboforsikring.</span>
+                        </label>
+
+                        <button id="accept-button" disabled class="w-full font-bold py-3 px-5 rounded-lg text-lg bg-yellow-500 text-gray-900 transition-all disabled:bg-gray-600 disabled:cursor-not-allowed disabled:text-gray-400">
+                            Start Leieavtalen
+                        </button>
+                         <p id="acceptance-error" class="text-center mt-2 text-red-400 text-sm h-4"></p>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="dpp_viewer.js" type="module"></script>
+</body>
+</html>

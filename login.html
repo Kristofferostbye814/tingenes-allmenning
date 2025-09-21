@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logger inn...</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <p>Logger deg inn, vennligst vent...</p>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script type="module">
+        import { firebaseConfig } from './firebase-config.js';
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const token = params.get('token');
+            const redirectTo = params.get('redirectTo');
+
+            if (token) {
+                try {
+                    await auth.signInWithCustomToken(token);
+                    // Redirect to the intended page, or home if not specified
+                    window.location.href = redirectTo ? decodeURIComponent(redirectTo) : '/';
+                } catch (error) {
+                    console.error("Firebase login failed:", error);
+                    document.body.innerHTML = '<p>Innlogging feilet. Sjekk konsollen for detaljer.</p>';
+                }
+            } else {
+                document.body.innerHTML = '<p>Mangler innloggingstoken. Gå tilbake og prøv igjen.</p>';
+            }
+        });
+    </script>
+</body>
+</html>

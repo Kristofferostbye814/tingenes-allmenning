@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin: Produkttyper</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin_products.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Produkttype-register</h1>
+            <p>Administrer GTIN-definerte produkttyper for Tingenes Allmenning.</p>
+            <a href="/admin.html">Tilbake til Admin-panelet</a>
+        </header>
+
+        <main>
+            <div id="auth-gate">
+                <p>Du må være administrator for å bruke denne siden.</p>
+            </div>
+
+            <div id="admin-content" style="display: none;">
+                <section id="new-product-type">
+                    <h2>Legg til ny produkttype</h2>
+                    <form id="add-product-type-form">
+                        <div class="form-grid">
+                            <input type="text" id="name" name="name" placeholder="Navn (f.eks. Miele W1 Vaskemaskin)" required>
+                            <input type="text" id="manufacturer" name="manufacturer" placeholder="Produsent (f.eks. Miele)" required>
+                            <select id="category" name="category" required>
+                                <option value="" disabled selected>Velg kategori...</option>
+                                <option value="hvitevarer">Hvitevarer</option>
+                                <option value="elektronikk">Elektronikk</option>
+                                <option value="tekstiler">Tekstiler</option>
+                                <option value="mobler">Møbler</option>
+                                <option value="verktoy">Verktøy</option>
+                            </select>
+                            <input type="text" id="gtin" name="gtin" placeholder="13-sifret GTIN" required pattern="^[0-9]{13}$" title="GTIN må bestå av nøyaktig 13 siffer.">
+                        </div>
+                        <button type="submit">Lagre ny produkttype</button>
+                    </form>
+                    <div id="form-feedback"></div>
+                </section>
+
+                <section id="product-type-list">
+                    <h2>Eksisterende produkttyper</h2>
+                    <div id="loading-indicator">Laster...</div>
+                    <table id="product-types-table">
+                        <thead>
+                            <tr>
+                                <th>Navn</th>
+                                <th>Produsent</th>
+                                <th>Kategori</th>
+                                <th>GTIN</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-types-body">
+                            <!-- Rader blir satt inn her av JavaScript -->
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js"></script>
+
+    <script src="firebase-module.js"></script>
+    <script src="admin_products.js"></script>
+</body>
+</html>

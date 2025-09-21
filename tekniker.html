@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tekniker | Produktregistrering</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tekniker.css">
+</head>
+<body class="bg-gray-900 text-white antialiased">
+
+    <div id="app" class="max-w-lg mx-auto p-4 sm:p-6 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold highlight-yellow">Produktregistrering</h1>
+            <p class="text-gray-400">Fyll ut skjemaet for å legge til et nytt produkt.</p>
+        </header>
+
+        <main>
+            <form id="product-form" class="space-y-6">
+                <div>
+                    <label for="brand" class="block text-sm font-medium text-gray-300 mb-1">Merke</label>
+                    <input type="text" id="brand" name="brand" required class="form-input">
+                </div>
+
+                <div>
+                    <label for="model" class="block text-sm font-medium text-gray-300 mb-1">Modell</label>
+                    <input type="text" id="model" name="model" required class="form-input">
+                </div>
+
+                <div>
+                    <label for="serialNumber" class="block text-sm font-medium text-gray-300 mb-1">Serienummer</label>
+                    <input type="text" id="serialNumber" name="serialNumber" required class="form-input">
+                </div>
+                
+                <div>
+                    <label for="productionYear" class="block text-sm font-medium text-gray-300 mb-1">Produksjonsår</label>
+                    <input type="number" id="productionYear" name="productionYear" required class="form-input">
+                </div>
+
+                <div>
+                    <label for="qualityGrade" class="block text-sm font-medium text-gray-300 mb-1">Kvalitetsgrad</label>
+                    <select id="qualityGrade" name="qualityGrade" required class="form-input">
+                        <option value="A">A - Som nytt</option>
+                        <option value="B">B - Lett brukt</option>
+                        <option value="C">C - Synlig slitasje</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="technicianComment" class="block text-sm font-medium text-gray-300 mb-1">Teknikerkommentar</label>
+                    <textarea id="technicianComment" name="technicianComment" rows="4" required class="form-input"></textarea>
+                </div>
+
+                <div>
+                    <label for="status" class="block text-sm font-medium text-gray-300 mb-1">Status</label>
+                    <select id="status" name="status" required class="form-input">
+                        <option value="available">Tilgjengelig for salg/utleie</option>
+                        <option value="needs_repair">Trenger reparasjon</option>
+                        <option value="for_parts">Kun for deler</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submit-btn" class="submit-button">
+                    <span id="btn-text">Registrer Produkt</span>
+                    <div id="btn-loader" class="loader hidden"></div>
+                </button>
+            </form>
+            
+            <div id="status-message" class="mt-6 text-center"></div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js" type="module"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js" type="module"></script>
+    <script src="tekniker.js" type="module"></script>
+
+</body>
+</html>

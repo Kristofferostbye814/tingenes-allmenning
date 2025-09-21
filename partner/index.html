@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partnerportal - Tingenes AS</title>
+    <link rel="stylesheet" href="../style.css"> <!-- Common styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="hero-section">
+            <h1>Partnerportal</h1>
+            <p class="subtitle">Logg inn for å administrere oppdrag</p>
+        </header>
+
+        <div id="login-container">
+            <div class="form-group">
+                <label for="partner-email">E-post:</label>
+                <input type="email" id="partner-email" placeholder="dittnavn@partner.com">
+            </div>
+            <div class="form-group">
+                <label for="partner-password">Passord:</label>
+                <input type="password" id="partner-password">
+            </div>
+            <button id="login-button" class="cta-button">Logg Inn</button>
+            <div id="login-error" class="error-message" style="display:none; margin-top: 15px;"></div>
+        </div>
+
+        <div id="dashboard-container" style="display:none;">
+            <div class="dashboard-header">
+                <h2>Ditt Dashboard</h2>
+                <button id="logout-button" class="cta-button secondary">Logg Ut</button>
+            </div>
+            
+            <div class="api-key-section">
+                <h3>Din API-nøkkel</h3>
+                <p>Bruk denne nøkkelen for å autentisere dine kall til Logistikk-API-et.</p>
+                <pre id="api-key-display">[Din API-nøkkel vil vises her]</pre>
+            </div>
+
+            <div class="pickup-jobs-section">
+                <h3>Henteoppdrag</h3>
+                <table id="jobs-table">
+                    <thead>
+                        <tr>
+                            <th>Produkt</th>
+                            <th>Adresse</th>
+                            <th>Status</th>
+                            <th>Handlinger</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobs-list">
+                        <!-- Jobber lastes inn her av auth.js -->
+                    </tbody>
+                </table>
+                <p id="no-jobs-message" style="display:none;">Ingen henteoppdrag tilgjengelig.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Update Job Status Modal -->
+    <div id="update-job-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Oppdater status for oppdrag</h2>
+            <p><strong>Produkt:</strong> <span id="modal-product-name"></span></p>
+            <input type="hidden" id="modal-job-id">
+            <div class="form-group">
+                <label for="modal-status-select">Ny status:</label>
+                <select id="modal-status-select">
+                    <option value="ready_for_pickup">Klar for henting</option>
+                    <option value="in_transit">Under transport</option>
+                    <option value="delivered_to_warehouse">Levert til lager</option>
+                    <option value="cancelled">Kansellert</option>
+                </select>
+            </div>
+             <div class="form-group">
+                <label for="modal-notes">Notater:</label>
+                <textarea id="modal-notes" rows="3"></textarea>
+            </div>
+            <button id="save-status-button" class="cta-button">Lagre ny status</button>
+        </div>
+    </div>
+
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-auth.js"></script>
+
+    <script src="../firebase-config.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

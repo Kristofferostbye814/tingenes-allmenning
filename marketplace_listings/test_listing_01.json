@@ -1,0 +1,9 @@
+{
+  "product_dpp_ref": "products_dpp/test_eikestol_01",
+  "price": 2499,
+  "currency": "NOK",
+  "status": "active",
+  "created_timestamp": {
+    ".sv": "timestamp"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "skifter-dpp-kode",
+  "description": "A simple HTML/JS/CSS starter template",
+  "version": "1.0.0",
+  "main": "main.js",
+  "dependencies": {
+    "@dataconnect/generated": "file:src/dataconnect-generated",
+    "firebase": "^10.8.0",
+    "firebase-admin": "^12.7.0",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.42.1",
+    "firebase-tools": "^13.5.2"
+  },
+  "scripts": {
+    "start": "firebase emulators:start",
+    "test": "npx playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

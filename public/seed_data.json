@@ -1,0 +1,13 @@
+{
+    "tbl_balance": {"social": 7.8, "environmental": 9.1, "financial": 6.5},
+    "kpis": [
+        {"id": "co2e_avoided", "title": "Unngått CO2e", "value": 1234, "unit": "kg", "sparklineData": [50, 80, 150, 120, 250, 300, 450, 500, 600, 700, 900, 1234], "category": "Miljø"},
+        {"id": "reused_items", "title": "Gjenbrukte Enheter", "value": 580, "unit": "enheter", "sparklineData": [10, 30, 50, 80, 110, 150, 200, 280, 350, 450, 520, 580], "category": "Miljø"},
+        {"id": "rental_income", "title": "Leieinntekter", "value": 76500, "unit": "NOK", "sparklineData": [5000, 8000, 12000, 15000, 22000, 30000, 40000, 50000, 60000, 65000, 71000, 76500], "category": "Økonomi"},
+        {"id": "user_engagement", "title": "Brukerengasjement", "value": 85, "unit": "%", "sparklineData": [60, 65, 70, 68, 72, 75, 78, 80, 82, 83, 85, 85], "category": "Sosial"},
+        {"id": "customer_satisfaction", "title": "Kundetilfredshet", "value": 4.7, "unit": "/ 5", "sparklineData": [4.2, 4.3, 4.2, 4.4, 4.5, 4.6, 4.5, 4.7, 4.6, 4.7, 4.7, 4.7], "category": "Sosial"},
+        {"id": "partner_growth", "title": "Partnervekst", "value": 15, "unit": "partnere", "sparklineData": [2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15], "category": "Økonomi"},
+        {"id": "waste_reduction", "title": "Avfallsreduksjon", "value": 450, "unit": "kg", "sparklineData": [20, 50, 80, 110, 150, 200, 250, 300, 340, 380, 420, 450], "category": "Miljø"},
+        {"id": "active_users", "title": "Aktive Brukere", "value": 1200, "unit": "brukere", "sparklineData": [100, 150, 250, 350, 500, 650, 800, 900, 1000, 1100, 1150, 1200], "category": "Sosial"}
+    ]
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digitalt Produktpass</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-functions-compat.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <header class="dpp-header">
+            <h1>Digitalt Produktpass</h1>
+            <p>Full transparens for en tryggere og mer sirkulær handel.</p>
+        </header>
+
+        <main id="dpp-main-content">
+            <!-- Produktinformasjon lastes inn her -->
+            <section id="product-info-section" class="card">
+                <h2 id="product-name">Laster produkt...</h2>
+                <p id="product-description"></p>
+                <img id="product-image" src="" alt="Produktbilde" style="max-width: 100%; border-radius: 8px;">
+            </section>
+
+            <!-- Seksjon for juridisk aksept av tilstandsavvik -->
+            <section id="deviation-acceptance-section" class="card" style="display: none;">
+                <h2>Viktig informasjon om produktets tilstand</h2>
+                <p>For å sikre full transparens, ber vi deg lese og godkjenne følgende dokumenterte avvik fra ny tilstand. Dette er en del av vår forpliktelse til ærlighet og en sirkulær økonomi.</p>
+                
+                <div id="auth-status" class="notice" style="display: none;">Vennligst logg inn for å kunne akseptere avvik.</div>
+
+                <form id="deviations-form">
+                    <div id="deviations-list">
+                        <!-- Avvik lastes inn her -->
+                    </div>
+                    <button type="submit" id="accept-button" class="button" disabled>Aksepter og fortsett</button>
+                    <p id="error-message" class="error-text" style="display: none;"></p>
+                </form>
+            </section>
+
+            <!-- Bekreftelsesseksjon -->
+            <section id="confirmation-section" class="card" style="display: none;">
+                <h2>Takk for din bekreftelse!</h2>
+                <p>Din aksept er trygt lagret. Du kan nå fortsette med leieavtalen.</p>
+            </section>
+        </main>
+
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script src="dpp_viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrer Nytt Produktpass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styringsverktoy.css">
+</head>
+<body class="bg-gray-900 text-gray-200">
+    <div class="container mx-auto p-8">
+        <header class="mb-8">
+            <a href="styringsverktoy.html" class="text-sm text-yellow-400 hover:underline">&larr; Tilbake til Kommandosenter</a>
+            <h1 class="text-4xl font-bold text-white mt-2">Registrer Nytt Digitalt Produktpass</h1>
+        </header>
+
+        <main class="max-w-4xl mx-auto">
+            <form id="dpp-creator-form" class="card p-8 space-y-6">
+                
+                <div class="space-y-2">
+                    <label for="productId" class="block text-lg font-medium text-gray-300">Produkt ID</label>
+                    <input type="text" id="productId" name="productId" required class="input-field w-full" placeholder="f.eks. BATT-XYZ-001">
+                </div>
+
+                <div class="space-y-2">
+                    <label for="productCategory" class="block text-lg font-medium text-gray-300">Produktkategori</label>
+                    <select id="productCategory" name="productCategory" required class="input-field w-full">
+                        <option value="Batteries">Batterier</option>
+                        <option value="Textiles">Tekstiler</option>
+                    </select>
+                </div>
+
+                <div class="space-y-2">
+                    <label for="manufacturer" class="block text-lg font-medium text-gray-300">Produsent</label>
+                    <input type="text" id="manufacturer" name="manufacturer" required class="input-field w-full" placeholder="f.eks. Batteri AS">
+                </div>
+
+                <div class="space-y-2">
+                    <label for="carbonFootprint" class="block text-lg font-medium text-gray-300">Karbonavtrykk (kgCO2e)</label>
+                    <input type="number" id="carbonFootprint" name="carbonFootprint" required class="input-field w-full" placeholder="f.eks. 15.5">
+                </div>
+
+                <div class="space-y-2">
+                    <label for="repairScore" class="block text-lg font-medium text-gray-300">Reparerbarhetsscore (1-10)</label>
+                    <input type="number" id="repairScore" name="repairScore" min="1" max="10" step="0.1" required class="input-field w-full" placeholder="f.eks. 8.2">
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full font-bold py-3 px-6 rounded-lg bg-blue-600 hover:bg-blue-500 transition-all">
+                        Lagre Produktpass
+                    </button>
+                </div>
+
+            </form>
+        </main>
+    </div>
+
+    <script src="dpp_creator.js" type="module"></script>
+</body>
+</html>

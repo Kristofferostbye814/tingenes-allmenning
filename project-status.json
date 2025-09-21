@@ -1,0 +1,151 @@
+{
+    "project_name": "Tingenes Internett Utleieplattform",
+    "project_goal": "Bygge en MVP for en utleieplattform for IoT-enheter, inkludert en kundevendt web-app, en partner-portal og en back-end med forretningslogikk og data-prosessering.",
+    "tasks": [
+        {
+            "id": "PART-1",
+            "description": "Utvikle en kundevendt web-applikasjon for produktutleie.",
+            "status": "completed",
+            "subtasks": [
+                {
+                    "id": "1a",
+                    "description": "Opprette grunnleggende HTML-struktur og Firebase-integrasjon.",
+                    "status": "completed"
+                },
+                {
+                    "id": "1b",
+                    "description": "Designe og implementere produktoppføring og detaljsider.",
+                    "status": "completed"
+                },
+                {
+                    "id": "1c",
+                    "description": "Implementere en handlekurv og en midlertidig checkout-prosess.",
+                    "status": "completed"
+                },
+                {
+                    "id": "1d",
+                    "description": "Sette opp Firestore-databasen med eksempel-data for produkter og brukere.",
+                    "status": "completed"
+                }
+            ]
+        },
+        {
+            "id": "PART-2",
+            "description": "Sikre API-et for autoriserte partnere.",
+            "status": "completed",
+            "subtasks": [
+                {
+                    "id": "2a",
+                    "description": "Implementere API-n\u00f8kkel-autentisering for logistikk-API-et.",
+                    "status": "completed"
+                },
+                {
+                    "id": "2c",
+                    "description": "Oppdatere partner-portalen til \u00e5 bruke den nye autentiseringsmekanismen.",
+                    "status": "completed"
+                }
+            ]
+        },
+        {
+            "id": "PART-3",
+            "description": "Implementere datadrevet logikk for pris-setting og tilgjengelighet.",
+            "status": "pending"
+        },
+        {
+            "id": "PART-4",
+            "description": "Sette opp et logistikk-API for partnere.",
+            "status": "completed",
+            "subtasks": [
+                {
+                    "id": "4a",
+                    "description": "Opprette et Cloud Function HTTP-endepunkt for logistikk.",
+                    "status": "completed"
+                },
+                {
+                    "id": "4b",
+                    "description": "Implementere logikk for \u00e5 hente 'pickup-jobs' fra Firestore.",
+                    "status": "completed"
+                },
+                {
+                    "id": "4c",
+                    "description": "Implementere logikk for \u00e5 oppdatere status p\u00e5 en jobb.",
+                    "status": "completed"
+                }
+            ]
+        },
+        {
+            "id": "PART-5",
+            "description": "Bygge en enkel partner-portal for logistikk.",
+            "status": "completed",
+            "subtasks": [
+                {
+                    "id": "5a",
+                    "description": "Opprette en HTML-side for partner-innlogging og dashbord.",
+                    "status": "completed"
+                },
+                {
+                    "id": "5b",
+                    "description": "Implementere (simulert) innlogging.",
+                    "status": "completed"
+                },
+                {
+                    "id": "5c",
+                    "description": "Vise en liste over 'pickup-jobs' fra API-et.",
+                    "status": "completed"
+                },
+                {
+                    "id": "5d",
+                    "description": "Gj\u00f8re det mulig \u00e5 oppdatere jobb-status fra portalen.",
+                    "status": "completed"
+                }
+            ]
+        },
+        {
+            "id": "KIT",
+            "description": "Utvikle 'Kj\u00f8kkenet' for produktregistrering.",
+            "status": "completed",
+            "subtasks": [
+                {
+                    "id": "KIT-1",
+                    "description": "Sette opp grunnleggende HTML-struktur for 'Kj\u00f8kkenet'.",
+                    "status": "utf\u00f8rt"
+                },
+                {
+                    "id": "KIT-2",
+                    "description": "Implementere skjema for produktregistrering.",
+                    "status": "utf\u00f8rt"
+                },
+                {
+                    "id": "KIT-3",
+                    "description": "Integrere med Firestore for \u00e5 lagre produktdata.",
+                    "status": "utf\u00f8rt"
+                },
+                {
+                    "id": "KIT-4",
+                    "description": "Automatisk legge til metadata (tidsstempel, unik ID).",
+                    "status": "utf\u00f8rt"
+                },
+                {
+                    "id": "KIT-5",
+                    "description": "Vise bekreftelsesmelding etter vellykket registrering.",
+                    "status": "utf\u00f8rt"
+                },
+                {
+                    "id": "KIT-6",
+                    "description": "Generere en lenke til det digitale produktpasset (DPP).",
+                    "status": "utf\u00f8rt"
+                },
+                {
+                    "id": "KIT-7",
+                    "description": "H\u00e5ndtere feil ved opplasting og registrering.",
+                    "status": "utf\u00f8rt"
+                },
+                {
+                    "id": "KIT-8",
+                    "description": "Implementere bildeopplasting til Firebase Storage.",
+                    "status": "utf\u00f8rt"
+                }
+            ]
+        }
+    ]
+}

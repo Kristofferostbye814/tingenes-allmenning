@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunnskapsbase - Strategisk Kommandosenter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styringsverktoy.css">
+</head>
+<body class="bg-gray-900 text-gray-200 p-4 sm:p-6 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <header class="mb-8">
+            <h1 class="text-4xl font-bold text-white mb-1">Kunnskapsbase</h1>
+            <p class="text-lg text-gray-400">Sentralisert oversikt over systemets strategiske og tekniske dokumentasjon.</p>
+            <a href="styringsverktoy.html" class="text-sm highlight-yellow hover:underline mt-2 inline-block">&larr; Tilbake til Kommandosenter</a>
+        </header>
+
+        <main id="knowledge-base-container" class="space-y-8">
+            
+            <button id="showUploadFormBtn" class="bg-yellow-500 text-gray-900 font-bold py-2 px-4 rounded hover:bg-yellow-400">Last opp nytt dokument</button>
+
+            <form id="uploadForm" class="hidden bg-gray-800 p-6 rounded-lg space-y-4">
+                <h3 class="text-2xl font-bold text-white">Last opp nytt dokument</h3>
+                <div>
+                    <label for="docTitle" class="block text-sm font-medium text-gray-300">Tittel:</label>
+                    <input type="text" id="docTitle" required class="w-full bg-gray-700 border border-gray-600 rounded-md p-2 text-white placeholder-gray-400 focus:ring-yellow-500 focus:border-yellow-500">
+                </div>
+                <div>
+                    <label for="docCategory" class="block text-sm font-medium text-gray-300">Kategori:</label>
+                    <select id="docCategory" required class="w-full bg-gray-700 border border-gray-600 rounded-md p-2 text-white focus:ring-yellow-500 focus:border-yellow-500">
+                        <option value="Strategiske og Konseptuelle Fundamenter">Strategiske og Konseptuelle Fundamenter</option>
+                        <option value="Tekniske Spesifikasjoner og Arkitektur">Tekniske Spesifikasjoner og Arkitektur</option>
+                        <option value="Arbeidslogger og Utviklingsrapporter">Arbeidslogger og Utviklingsrapporter</option>
+                        <option value="Ekstern Forskning og Kontekst">Ekstern Forskning og Kontekst</option>
+                    </select>
+                </div>
+            
+                <div class="grc-controls bg-gray-700 p-4 rounded-md space-y-4">
+                    <h4 class="text-xl font-semibold text-white">Styring og Autoritet (GRC)</h4>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="isAuthoritative" class="h-4 w-4 text-yellow-600 bg-gray-800 border-gray-600 rounded focus:ring-yellow-500">
+                        <label for="isAuthoritative" class="ml-2 text-sm text-gray-300">Er autoritativt (Master-dokument)?</label>
+                    </div>
+                    <div>
+                        <label for="revisionDate" class="block text-sm font-medium text-gray-300">Revisjonsdato:</label>
+                        <input type="date" id="revisionDate" required class="w-full bg-gray-600 border border-gray-500 rounded-md p-2 text-white focus:ring-yellow-500 focus:border-yellow-500">
+                    </div>
+                    <div>
+                        <label for="reviewInterval" class="block text-sm font-medium text-gray-300">Revisjonsintervall (måneder):</label>
+                        <input type="number" id="reviewInterval" min="1" value="12" required class="w-full bg-gray-600 border border-gray-500 rounded-md p-2 text-white focus:ring-yellow-500 focus:border-yellow-500">
+                    </div>
+                </div>
+                <div>
+                    <label for="fileUpload" class="block text-sm font-medium text-gray-300">Velg PDF-fil:</label>
+                    <input type="file" id="fileUpload" accept=".pdf" required class="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-yellow-500 file:text-gray-900 hover:file:bg-yellow-400">
+                </div>
+                <button type="submit" class="w-full bg-green-600 text-white font-bold py-2 px-4 rounded hover:bg-green-500">Last opp og prosesser</button>
+                <div id="uploadProgress" class="progress-bar" style="display: none;">
+                    <div class="progress"></div>
+                </div>
+            </form>
+
+            <div id="documents-list" class="space-y-4">
+                <!-- Dokumentliste lastes her -->
+            </div>
+        </main>
+    </div>
+    <script src="knowledge-base.js" type="module"></script>
+</body>
+</html>

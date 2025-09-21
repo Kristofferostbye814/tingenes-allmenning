@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digitalt Produktpass</title>
+    <link rel="stylesheet" href="/dpp.css">
+</head>
+<body>
+    <div class="container">
+        <header class="dpp-header">
+            <h1>Digitalt Produktpass</h1>
+        </header>
+
+        <main id="dpp-content" class="dpp-content" style="display: none;">
+            <div class="dpp-card">
+                <div class="dpp-section">
+                    <h2 id="product-name"></h2>
+                    <p>Produsert av <span id="product-manufacturer"></span></p>
+                </div>
+
+                <div class="dpp-section">
+                    <h3>Identifikasjon</h3>
+                    <p><strong>GTIN:</strong> <span id="product-gtin"></span></p>
+                    <p><strong>Serienummer:</strong> <span id="product-serial"></span></p>
+                    <p><strong>Unik ID (GS1 Digital Link):</strong> <code id="product-uid"></code></p>
+                </div>
+
+                <div class="dpp-section">
+                    <h3>Status og Tilstand</h3>
+                    <p><strong>Registrert dato:</strong> <span id="creation-date"></span></p>
+                    <p><strong>Tilstand ved registrering:</strong> <span id="product-condition"></span></p>
+                </div>
+            </div>
+        </main>
+
+        <div id="loading-state" class="loading-state">
+            <p>Laster produktdata ...</p>
+        </div>
+
+        <div id="error-state" class="error-state" style="display: none;">
+            <h2>Produkt ikke funnet</h2>
+            <p>Vi kunne dessverre ikke finne produktet du leter etter. Vennligst sjekk at QR-koden eller lenken er korrekt.</p>
+        </div>
+
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- Page-specific logic -->
+    <script src="/dpp.js"></script>
+</body>
+</html>

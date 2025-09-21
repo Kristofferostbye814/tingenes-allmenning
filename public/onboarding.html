@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kjøkkenet: Registrer Fysisk Enhet</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kjøkkenet</h1>
+            <p>Registrer en ny, fysisk enhet og generer dens unike digitale identitet.</p>
+            <a href="/admin.html">Tilbake til Admin-portalen</a>
+        </header>
+
+        <main id="onboarding-content" style="display: none;">
+            <section id="registration-form-section">
+                <h2>1. Registrer Enhet</h2>
+                <form id="onboarding-form">
+                    <div class="form-group">
+                        <label for="product-type-select">Velg Produkttype</label>
+                        <select id="product-type-select" required>
+                            <option value="" disabled selected>Laster produkttyper...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="condition-select">Tilstand</label>
+                        <select id="condition-select" required>
+                            <option value="Ny">Ny</option>
+                            <option value="Brukt - Som ny">Brukt - Som ny</option>
+                            <option value="Brukt - God stand">Brukt - God stand</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="register-button">Registrer Enhet og Generer QR</button>
+                </form>
+            </section>
+
+            <section id="result-section" style="display: none;">
+                <h2>2. Resultat</h2>
+                <div id="result-feedback" class="success-message"></div>
+                <div class="result-grid">
+                    <div id="qr-code-container"></div>
+                    <div id="uid-container">
+                        <h3>Digital Link URL</h3>
+                        <p>Dette er enhetens unike, permanente ID.</p>
+                        <code id="generated-uid"></code>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="auth-gate">
+            <p>Du må være logget inn for å bruke Kjøkkenet. <a href="/login.html">Logg inn</a>.</p>
+        </div>
+    </div>
+
+    <!-- Firebase and QR Code Libraries -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+    <!-- App Scripts -->
+    <script src="firebase-module.js"></script>
+    <script src="onboarding.js"></script>
+</body>
+</html>

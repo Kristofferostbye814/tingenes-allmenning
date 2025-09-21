@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opprett Nytt Tilbud</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="offer-creator.css">
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <header class="p-4 bg-gray-800 text-white flex justify-between items-center">
+        <div>
+            <a id="back-to-customer-profile" href="#" class="font-bold text-yellow-400 hover:underline">&larr; Tilbake til Kundeprofil</a>
+        </div>
+    </header>
+
+    <div class="container mx-auto p-4">
+        <main class="max-w-4xl mx-auto">
+            <header class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-white">Opprett Nytt Tilbud</h1>
+                <p class="text-gray-400">Fyll ut detaljene for å generere et tilbud til kunden.</p>
+            </header>
+
+            <!-- Skjema for tilbud -->
+            <section class="card p-6 mb-8">
+                <form id="offer-form">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Venstre kolonne: Input -->
+                        <div class="space-y-4">
+                            <div>
+                                <label for="product-brand" class="block text-sm font-medium text-gray-300 mb-1">Merke</label>
+                                <input type="text" id="product-brand" class="w-full bg-gray-700 text-white p-3 rounded-lg" required>
+                            </div>
+                            <div>
+                                <label for="product-model" class="block text-sm font-medium text-gray-300 mb-1">Modell</label>
+                                <input type="text" id="product-model" class="w-full bg-gray-700 text-white p-3 rounded-lg" required>
+                            </div>
+                            <div>
+                                <label for="market-price" class="block text-sm font-medium text-gray-300 mb-1">Markedspris (NOK)</label>
+                                <input type="number" id="market-price" class="w-full bg-gray-700 text-white p-3 rounded-lg" required>
+                            </div>
+                        </div>
+
+                        <!-- Høyre kolonne: Beregnet Pris (Preview) -->
+                        <div class="bg-gray-800 p-6 rounded-lg">
+                            <h3 class="text-lg font-semibold text-white mb-4">Beregnet Månedspris</h3>
+                            <div class="text-center">
+                                <p class="text-5xl font-bold text-green-400"><span id="calculated-price">0</span>,-
+                                </p>
+                                <p class="text-gray-400">per måned</p>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-4 text-center">Prisen beregnes automatisk når du fyller inn markedspris.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <button type="submit" id="generate-offer-button" class="bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-8 rounded-lg text-lg transition-all">Generer Tilbudslenke</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Generert Lenke -->
+            <section id="generated-link-section" class="card p-6 hidden">
+                <h2 class="text-2xl font-semibold text-white mb-4 text-center">Tilbudslenke Generert!</h2>
+                <p class="text-center text-gray-300 mb-4">Kopier lenken under og send den til kunden.</p>
+                <div class="relative bg-gray-800 p-4 rounded-lg">
+                    <input type="text" id="generated-url" class="w-full bg-transparent text-green-400 font-mono" readonly>
+                    <button id="copy-button" class="absolute top-1/2 right-3 -translate-y-1/2 bg-gray-600 hover:bg-gray-500 p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                    </button>
+                </div>
+                <div id="copy-feedback" class="text-center mt-2 text-sm text-green-400"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="offer-creator.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* Generell stil for kortene */
+.card {
+    background-color: #1a202c;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+#decision-log-container {
+    max-height: 300px; /* Adjust as needed */
+    overflow-y: auto;
+}
+
+.decision-log-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #4a5568; /* a darker gray */
+    display: flex;
+    justify-content: space-between;
+}
+
+.decision-date {
+    color: #a0aec0; /* a lighter gray */
+    margin-right: 15px;
+}
+
+.decision-title {
+    color: #e2e8f0; /* a very light gray */
+}
+
+/* Stil for den nye DPP-dashboardseksjonen */
+#dpp-compliance-dashboard {
+    /* Denne seksjonen arver .card-stilen, så ingen ekstra CSS er nødvendig for grunnleggende utseende. */
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produktdetaljer - Tingenes Allmenning</title>
+    <link rel="stylesheet" href="product_detail.css">
+</head>
+<body>
+    <div class="container">
+        <div class="back-link-container">
+            <a href="/" class="back-link">&larr; Tilbake til oversikten</a>
+        </div>
+        <div class="product-container">
+            <div class="product-image-gallery">
+                <img id="product-image" src="https://via.placeholder.com/600x600.png?text=Laster..." alt="Produktbilde">
+            </div>
+            <div class="product-info">
+                <h1 id="product-name">Laster produktnavn...</h1>
+                <p class="price" id="product-price">Laster pris...</p>
+                <button class="cta-button">Start Leie</button>
+                <div class="dpp-section">
+                    <h2>Digitalt Produktpass</h2>
+                    <div class="dpp-item">
+                        <strong>Reparasjonsscore:</strong> <span id="repair-score">N/A</span>
+                    </div>
+                    <div class="dpp-item">
+                        <strong>Materialsammensetning:</strong>
+                        <p id="material-info">Data om materialer er ikke tilgjengelig.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="product_detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+/* Partner Portal Specific Styles */
+
+#login-container, #dashboard-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.api-key-section, .pickup-jobs-section {
+    margin-top: 30px;
+}
+
+#api-key-display {
+    background-color: #eef2f5;
+    padding: 15px;
+    border-radius: 6px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #333;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    border: 1px solid #d1d9e0;
+}
+
+#logout-button {
+    margin-top: 0;
+}
+
+/* Table styles */
+#jobs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#jobs-table th, #jobs-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+#jobs-table th {
+    background-color: #f7f9fc;
+    font-weight: 600;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85em;
+    font-weight: 500;
+    text-transform: capitalize;
+    color: #fff;
+}
+
+.status-ready_for_pickup { background-color: #3498db; } /* Blue */
+.status-in_transit { background-color: #f39c12; } /* Orange */
+.status-delivered_to_warehouse { background-color: #2ecc71; } /* Green */
+.status-cancelled { background-color: #e74c3c; } /* Red */
+
+/* Action Button in table */
+.action-button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.action-button:hover { background-color: #2980b9; }
+
+/* Modal Styles */
+.modal {
+    position: fixed; 
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 30px;
+    border: 1px solid #888;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover, .close-button:focus {
+    color: black;
+}
+
+#save-status-button {
+    margin-top: 15px;
+    width: 100%;
+}

@@ -1,0 +1,94 @@
+
+[
+  {
+    "id": "kitchen",
+    "navn": "Modul A: Kjøkkenet",
+    "status": "Fullført",
+    "status_kode": "done",
+    "beskrivelse": "Kontrollsenteret for å legge til og administrere produkter.",
+    "tasks": [
+      { "id": "KIT-1", "tittel": "AC1: Vise registreringsskjema med relevante felter", "status": "utført" },
+      { "id": "KIT-2", "tittel": "AC2: Sørge for at lagring oppretter et nytt dokument i Firestore ('products')", "status": "utført" },
+      { "id": "KIT-3", "tittel": "AC3: Inkludere alle skjemafelter pluss metadata i dokumentet", "status": "utført" },
+      { "id": "KIT-4", "tittel": "AC4: Generere og lagre en unik identifikator for produktet", "status": "utført" },
+      { "id": "KIT-5", "tittel": "AC5: Sikre at en DPP-side kan hente data basert på identifikatoren", "status": "gjenstår" },
+      { "id": "KIT-6", "tittel": "AC6: Vise en bekreftelse på skjermen med lenke til den nye DPP-siden", "status": "utført" },
+      { "id": "KIT-7", "tittel": "Loggføre Hendelser (Sikkerhetssjekk, Reparasjon etc.)", "status": "gjenstår" },
+      { "id": "KIT-8", "tittel": "Implementere fil-opplasting for produktbilder til Firebase Storage", "status": "utført" }
+    ]
+  },
+  {
+    "id": "customer_portal",
+    "navn": "Modul B: Kundeportal",
+    "status": "Påbegynt",
+    "status_kode": "in_progress",
+    "beskrivelse": "Kundens grensesnitt for å leie og administrere produkter via QR og Vipps.",
+    "tasks": [
+      { "id": "CUST-1", "tittel": "AC1: Sørge for at QR-skanning laster en offentlig DPP-side med produktdata", "status": "utført" },
+      { "id": "CUST-2", "tittel": "AC2: Vise kontraktsoppsummering i Vipps (produkt, pris, vilkår, sluttfaktura)", "status": "utført" },
+      { "id": "CUST-3", "tittel": "AC3: Kreve eksplisitt godkjenning av vilkår med en avhukingsboks", "status": "utført" },
+      { "id": "CUST-4", "tittel": "AC4: Opprette 'rental'-dokument med alle spesifiserte felt (userId, productId, terminationFee etc.) ved godkjenning", "status": "utført" },
+      { "id": "CUST-5", "tittel": "AC5: Vise umiddelbar bekreftelse i Vipps og på skjermen", "status": "utført" },
+      { "id": "CUST-6", "tittel": "AC6: Implementere bildeopplasting for returdokumentasjon", "status": "utført" },
+      { "id": "CUST-7", "tittel": "AC7: Automatisere avslutning av leieforhold og Vipps-trekk", "status": "gjenstår" },
+      { "id": "CUST-8", "tittel": "AC8: Vise en sluttrapport/kvittering for avsluttet leieforhold", "status": "utført" }
+    ]
+  },
+  {
+    "id": "partner_portal",
+    "navn": "Modul C: Partnerportal & API",
+    "status": "Påbegynt",
+    "status_kode": "in_progress",
+    "beskrivelse": "For partnere som verksteder og logistikk-leverandører.",
+    "tasks": [
+      { "id": "PART-1", "tittel": "Definere og dokumentere et Logistikk-API med Cloud Functions", "status": "utført" },
+      { "id": "PART-2", "tittel": "Sikre API-et for autoriserte partnere", "status": "gjenstår" },
+      { "id": "PART-3", "tittel": "Lage partner-innlogging for portalen", "status": "utført" },
+      { "id": "PART-4", "tittel": "Bygge et dashboard som lister opp service-ordre", "status": "utført" },
+      { "id": "PART-5", "tittel": "Lage skjemaer for å registrere utført arbeid via API-et", "status": "utført" }
+    ]
+  },
+  {
+    "id": "dpp",
+    "navn": "Modul D: Digitalt Produktpass (DPP)",
+    "status": "Fullført",
+    "status_kode": "done",
+    "beskrivelse": "Den offentlige profilsiden for hvert enkelt produkt.",
+    "tasks": [
+      { "id": "DPP-1", "tittel": "Bygge en dynamisk HTML-mal (dpp.html)", "status": "utført" },
+      { "id": "DPP-2", "tittel": "Skrive JavaScript som henter produkt-ID fra URL", "status": "utført" },
+      { "id": "DPP-3", "tittel": "Hente og vise produktdata fra Firestore basert på ID", "status": "utført" },
+      { "id": "DPP-4", "tittel": "Hente og vise hendelseslogg som en tidslinje", "status": "utført" }
+    ]
+  },
+  {
+    "id": "parts_matcher",
+    "navn": "Modul E: 'Tinder for deler'",
+    "status": "Planlagt",
+    "status_kode": "planned",
+    "beskrivelse": "Matching-motoren for å koble behov med overskuddsdeler.",
+    "tasks": [
+      { "id": "MATCH-1", "tittel": "Lage skjema i Partnerportalen for å registrere 'behov' for deler", "status": "gjenstår" },
+      { "id": "MATCH-2", "tittel": "Lage skjema i 'Kjøkkenet' for å registrere 'overskudd' av deler", "status": "gjenstår" },
+      { "id": "MATCH-3", "tittel": "Opprette en Cloud Function for å håndtere matching-logikk", "status": "gjenstår" },
+      { "id": "MATCH-4", "tittel": "Implementere automatisk varsling ved match", "status": "gjenstår" }
+    ]
+  },
+  {
+    "id": "payment_logic",
+    "navn": "Modul F: Betalingslogikk & Mislighold",
+    "status": "Planlagt",
+    "status_kode": "planned",
+    "beskrivelse": "Automatiserte prosesser for å håndtere betaling, mislighold, fakturering og inkasso.",
+    "tasks": [
+      { "id": "PAY-1", "tittel": "AC1: Spesifisere og vise sluttfakturabeløp i leiekontrakten før signering", "status": "gjenstår" },
+      { "id": "PAY-2", "tittel": "AC2: Knytte et variabelt sluttfakturabeløp til hvert produkt basert på verdi", "status": "gjenstår" },
+      { "id": "PAY-3", "tittel": "AC3: Implementere logikk for å utstede sluttfaktura etter 3 mislykkede betalinger", "status": "gjenstår" },
+      { "id": "PAY-4", "tittel": "AC4: Sette opp automatiske varsler (Vipps/e-post) ved utstedelse av sluttfaktura", "status": "gjenstår" },
+      { "id": "PAY-5", "tittel": "AC5: Automatisere overføring til inkasso ved uteblitt betaling", "status": "gjenstår" },
+      { "id": "PAY-6", "tittel": "AC6: Avslutte 'rental'-dokumentet og fjerne produktet fra porteføljen", "status": "gjenstår" },
+      { "id": "PAY-7", "tittel": "AC7: Oppdatere produktets DPP med en hendelse om mislighold", "status": "gjenstår" },
+      { "id": "PAY-8", "tittel": "AC8: Fjerne kundens tilgang til produktet på 'Mine sider'", "status": "gjenstår" }
+    ]
+  }
+]
